@@ -30,22 +30,22 @@ jobs:
         run: gradle assembleRelease --stacktrace
       - name: Rename and inspect APK
         run: |
-          cp app/build/outputs/apk/release/app-release.apk tvbox-0.1.0-arm64-v8a.apk
-          ls -lh tvbox-0.1.0-arm64-v8a.apk
+          cp app/build/outputs/apk/release/app-release.apk tvbox-0.1.1-arm64-v8a.apk
+          ls -lh tvbox-0.1.1-arm64-v8a.apk
           echo "--- native libs (expect none) ---"
-          unzip -l tvbox-0.1.0-arm64-v8a.apk | grep -E '\.so$' || echo "no .so"
+          unzip -l tvbox-0.1.1-arm64-v8a.apk | grep -E '\.so$' || echo "no .so"
           echo "--- contents ---"
-          unzip -l tvbox-0.1.0-arm64-v8a.apk
+          unzip -l tvbox-0.1.1-arm64-v8a.apk
           APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
-          "$APKSIGNER" verify --verbose --print-certs tvbox-0.1.0-arm64-v8a.apk
+          "$APKSIGNER" verify --verbose --print-certs tvbox-0.1.1-arm64-v8a.apk
       - uses: actions/upload-artifact@v4
         with:
           name: tvbox-apk
-          path: tvbox-0.1.0-arm64-v8a.apk
+          path: tvbox-0.1.1-arm64-v8a.apk
       - name: Release
         if: github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1.0
-          name: TVBox Android 0.1.0
-          files: tvbox-0.1.0-arm64-v8a.apk
+          tag_name: v0.1.1
+          name: TVBox Android 0.1.1
+          files: tvbox-0.1.1-arm64-v8a.apk
